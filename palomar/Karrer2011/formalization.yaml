@@ -218,5 +218,6 @@ alignment:
 
 acknowledgements: >-
   Mathlib (the Poisson and gamma laws, product measures, independence, the multinomial theorem).
-  The Dirichlet law and its moments in Karrer2011/Basic, copied from the formalization of
-  Peixoto 2014 in lean4-sbm (https://github.com/formal-network-science/lean4-sbm).
+  NetworkScience, the collection's root library (https://github.com/formal-network-science/lean4-netsci):
+  the mean of the Poisson law and sums of independent Poisson variables, Poisson splitting, sums over
+  the pairs of indices, the multigraphs of the collection, and the Dirichlet law and its moments.

@@ -15,9 +15,9 @@ How this formalization was made, from the run log and the session transcripts.
   5.5) checked the statements against the TeX source, compared the proofs with the paper's
   derivations, and checked the report's findings and its account of the literature against the
   TeX source and the sources.
-- The Dirichlet law used for the marginal likelihood with conjugate priors, in
-  [`Karrer2011/Basic/`](../../Karrer2011/Basic), is a copy of the one that another session wrote for
-  the formalization of Peixoto 2014, on hierarchical block structures, in [lean4-sbm](https://github.com/formal-network-science/lean4-sbm).
+- The Dirichlet law used for the marginal likelihood with conjugate priors is that of the
+  collection's root library, `NetworkScience`, which another session wrote for the formalization of
+  Peixoto 2014, on hierarchical block structures.
 
 ## First formalization (2026-12-19)
 
@@ -65,3 +65,8 @@ its own, the main session moved it here, in the same session:
   ties the paper's multigraphs to those of the collection's root library;
 - the audit, the route check, the check of the Challenge's definitions and the CI were reduced to
   this paper.
+
+The general lemmas that other papers of the collection also use (the Poisson laws, Poisson
+splitting, sums over the pairs of `Fin n`, the Dirichlet law) then moved to `NetworkScience` 0.3.0,
+by the session that coordinates the collection's shared code, and the library imports them from
+there.

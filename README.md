@@ -90,7 +90,7 @@ lake env lake comparator --config=palomar/Karrer2011/comparator.json
 | Path | Contents |
 | --- | --- |
 | [`Karrer2011/`](Karrer2011) | the paper's library: `Defs` (the definitions of the Challenge), `Model`, `Regroup`, `StandardSBM`, `DegreeCorrected`, `VertexMove`, `Heuristic`, `Results`, `Generation`, `Introduction`, `Conclusions`, `ConjugatePrior`, and `Bridge` (the paper's networks as the multigraphs of `NetworkScience`) |
-| [`Karrer2011/Basic/`](Karrer2011/Basic) | general mathematics: the Poisson and gamma laws, Poisson splitting, sums over the pairs `i ≤ j`, the tangent lines of the logarithm, the Dirichlet law |
+| [`Karrer2011/Basic/`](Karrer2011/Basic) | general mathematics that only this paper uses: the gamma law, products of Poisson laws, the tangent lines of the logarithm; the Poisson laws, Poisson splitting, sums over the pairs `i ≤ j` and the Dirichlet law are in `NetworkScience.ForMathlib` |
 | [`palomar/Karrer2011/`](palomar/Karrer2011) | the Palomar submission |
 | [`docs/Karrer2011/`](docs/Karrer2011) | the report, the credits, the routes, the numerical check of Fig. 1 |
 | [`scripts/`](scripts) | the audit of the axioms, the route check, the checks of the documents |

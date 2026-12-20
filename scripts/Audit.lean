@@ -10,20 +10,27 @@ public meta import Lean.DocString
 --   { find Karrer2011 -name '*.lean'; cd palomar && find . -name Solution.lean; } |
 --     sed 's#^\./##; s/\.lean$//; s#/#.#g; s/^/import all /' | sort
 import all NetworkScience
+import all NetworkScience.Count.Basic
+import all NetworkScience.Count.Configurations
+import all NetworkScience.Count.Directed
+import all NetworkScience.Count.Multigraphs
+import all NetworkScience.Count.SimpleGraphs
+import all NetworkScience.ForMathlib.Algebra.BigOperators.FinPairs
+import all NetworkScience.ForMathlib.Algebra.BigOperators.Sym2
+import all NetworkScience.ForMathlib.Combinatorics.ClassCount
 import all NetworkScience.ForMathlib.Combinatorics.Pairing
+import all NetworkScience.ForMathlib.MeasureTheory.Integral.Dirichlet
+import all NetworkScience.ForMathlib.Probability.Poisson
+import all NetworkScience.ForMathlib.Probability.PoissonSplitting
 import all NetworkScience.Multigraph.Basic
 import all NetworkScience.Multigraph.Blocks
 import all NetworkScience.Multigraph.Configuration
 import all NetworkScience.Multigraph.Directed
 import all NetworkScience.Partition.Basic
 import all NetSciCommunityDetection
-import all Karrer2011.Basic.Algebra.BigOperators.FinPairs
 import all Karrer2011.Basic.Analysis.SpecialFunctions.LogTangent
-import all Karrer2011.Basic.MeasureTheory.Integral.Dirichlet
 import all Karrer2011.Basic.Probability.Gamma
-import all Karrer2011.Basic.Probability.Poisson
 import all Karrer2011.Basic.Probability.PoissonPi
-import all Karrer2011.Basic.Probability.PoissonSplitting
 import all Karrer2011.Bridge
 import all Karrer2011.Conclusions
 import all Karrer2011.ConjugatePrior

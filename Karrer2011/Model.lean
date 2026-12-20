@@ -1,8 +1,8 @@
 module
 
 public import Karrer2011.Defs
-public import Karrer2011.Basic.Probability.Poisson
-public import Karrer2011.Basic.Algebra.BigOperators.FinPairs
+public import NetworkScience.ForMathlib.Probability.Poisson
+public import NetworkScience.ForMathlib.Algebra.BigOperators.FinPairs
 
 /-! # The Poisson models as laws of adjacency matrices
 

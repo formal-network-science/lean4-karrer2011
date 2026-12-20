@@ -1,7 +1,7 @@
 module
 
 public import Karrer2011.Model
-public import Karrer2011.Basic.Probability.PoissonSplitting
+public import NetworkScience.ForMathlib.Probability.PoissonSplitting
 public import Karrer2011.Basic.Probability.PoissonPi
 
 /-! # Section IV: generating networks from the degree-corrected blockmodel

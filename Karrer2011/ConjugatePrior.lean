@@ -1,7 +1,7 @@
 module
 
 public import Karrer2011.DegreeCorrected
-public import Karrer2011.Basic.MeasureTheory.Integral.Dirichlet
+public import NetworkScience.ForMathlib.MeasureTheory.Integral.Dirichlet
 public import Mathlib.Probability.Distributions.Gamma
 public import Karrer2011.Basic.Probability.Gamma
 

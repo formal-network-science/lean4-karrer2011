@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Probability.ProductMeasure
 public import Mathlib.MeasureTheory.Group.Convolution
-public import Karrer2011.Basic.Probability.Poisson
+public import NetworkScience.ForMathlib.Probability.Poisson
 
 /-! # Products of Poisson distributions: currying, regrouping and convolution
 
