@@ -14,8 +14,8 @@ Status of the formalization:
   not formalized: the empirical results, the running times, and statements without precise
   content.
 - The paper uses no cited result in a proof (Section 2). Its probabilistic and analytic facts are
-  proved in Mathlib, in the collection's root library `NetworkScience`, or in
-  [`Karrer2011/Basic/`](../../Karrer2011/Basic).
+  proved in Mathlib, in the collection's root library `NetworkScience`, in `NetSciSbm`, the library
+  of the family of the stochastic block model, or in [`Karrer2011/Basic/`](../../Karrer2011/Basic).
 - There is no `sorry` outside the Challenge and no `axiom`. [`scripts/Audit.lean`](../../scripts/Audit.lean) checks that every
   declaration of the library depends only on [`propext`](https://leanprover-community.github.io/mathlib4_docs/Init/Core.html#propext), [`Classical.choice`](https://leanprover-community.github.io/mathlib4_docs/Init/Prelude.html#Classical.choice) and [`Quot.sound`](https://leanprover-community.github.io/mathlib4_docs/Init/Prelude.html#Quot.sound).
 - The Challenge, [`palomar/Karrer2011/Challenge.lean`](../../palomar/Karrer2011/Challenge.lean), restates the main results in Mathlib's
@@ -46,11 +46,11 @@ None: the paper's derivations use no result of another work.
 | Fact | Where | In the formalization |
 | --- | --- | --- |
 | The Poisson probabilities and their sum | Eqs. (1), (14) | Mathlib's `ProbabilityTheory.poissonMeasure`, `ProbabilityTheory.poissonMeasure_real_singleton` |
-| The mean of the Poisson distribution | Section II, the means of `A_ij`; Eqs. (19), (20) | [`ProbabilityTheory.integral_natCast_poissonMeasure`](https://github.com/formal-network-science/lean4-netsci/blob/ac8322235ac11cc6cc045a5c32536273ccbc33b8/NetworkScience/ForMathlib/Probability/Poisson.lean#L40) ([`NetworkScience.ForMathlib.Probability.Poisson`](https://github.com/formal-network-science/lean4-netsci/blob/ac8322235ac11cc6cc045a5c32536273ccbc33b8/NetworkScience/ForMathlib/Probability/Poisson.lean)) |
-| Sums of independent Poisson variables are Poisson | the degree in the multigraph Erdős–Rényi model; the superposition of the mixture | [`ProbabilityTheory.map_sum_pi_poissonMeasure`](https://github.com/formal-network-science/lean4-netsci/blob/ac8322235ac11cc6cc045a5c32536273ccbc33b8/NetworkScience/ForMathlib/Probability/Poisson.lean#L64), [`ProbabilityTheory.pi_poissonMeasure_conv_pi_poissonMeasure`](../../Karrer2011/Basic/Probability/PoissonPi.lean#L102), from Mathlib's `ProbabilityTheory.poissonMeasure_conv_poissonMeasure` |
-| Poisson splitting: a Poisson number of independent draws has independent Poisson counts | the generation procedure (Section IV) | [`ProbabilityTheory.poissonMeasure_bind_multinomialMeasure`](https://github.com/formal-network-science/lean4-netsci/blob/ac8322235ac11cc6cc045a5c32536273ccbc33b8/NetworkScience/ForMathlib/Probability/PoissonSplitting.lean#L106) ([`NetworkScience.ForMathlib.Probability.PoissonSplitting`](https://github.com/formal-network-science/lean4-netsci/blob/ac8322235ac11cc6cc045a5c32536273ccbc33b8/NetworkScience/ForMathlib/Probability/PoissonSplitting.lean)), from the count of words with given letter counts, a coefficient of the multinomial theorem |
+| The mean of the Poisson distribution | Section II, the means of `A_ij`; Eqs. (19), (20) | [`ProbabilityTheory.integral_natCast_poissonMeasure`](https://github.com/formal-network-science/lean4-netsci/blob/78578cc6543a9511477437727cc330846bf55712/NetworkScience/ForMathlib/Probability/Poisson.lean#L40) ([`NetworkScience.ForMathlib.Probability.Poisson`](https://github.com/formal-network-science/lean4-netsci/blob/78578cc6543a9511477437727cc330846bf55712/NetworkScience/ForMathlib/Probability/Poisson.lean)) |
+| Sums of independent Poisson variables are Poisson | the degree in the multigraph Erdős–Rényi model; the superposition of the mixture | [`ProbabilityTheory.map_sum_pi_poissonMeasure`](https://github.com/formal-network-science/lean4-netsci/blob/78578cc6543a9511477437727cc330846bf55712/NetworkScience/ForMathlib/Probability/Poisson.lean#L64), [`ProbabilityTheory.pi_poissonMeasure_conv_pi_poissonMeasure`](../../Karrer2011/Basic/Probability/PoissonPi.lean#L102), from Mathlib's `ProbabilityTheory.poissonMeasure_conv_poissonMeasure` |
+| Poisson splitting: a Poisson number of independent draws has independent Poisson counts | the generation procedure (Section IV) | [`ProbabilityTheory.poissonMeasure_bind_multinomialMeasure`](https://github.com/formal-network-science/lean4-netsci/blob/78578cc6543a9511477437727cc330846bf55712/NetworkScience/ForMathlib/Probability/PoissonSplitting.lean#L85) ([`NetworkScience.ForMathlib.Probability.PoissonSplitting`](https://github.com/formal-network-science/lean4-netsci/blob/78578cc6543a9511477437727cc330846bf55712/NetworkScience/ForMathlib/Probability/PoissonSplitting.lean)), from the count of words with given letter counts, a coefficient of the multinomial theorem |
 | The logarithm below its tangent lines | Eqs. (5), (18) | [`Real.log_le_log_add_sub_div`](../../Karrer2011/Basic/Analysis/SpecialFunctions/LogTangent.lean#L15) ([`Karrer2011/Basic/Analysis/SpecialFunctions/LogTangent.lean`](../../Karrer2011/Basic/Analysis/SpecialFunctions/LogTangent.lean)), from Mathlib's `Real.log_le_sub_one_of_pos` |
-| The moments of the Dirichlet law | the marginal likelihood (Section V) | [`ProbabilityTheory.integral_prod_pow_dirichletMeasure`](https://github.com/formal-network-science/lean4-netsci/blob/ac8322235ac11cc6cc045a5c32536273ccbc33b8/NetworkScience/ForMathlib/MeasureTheory/Integral/Dirichlet.lean#L438) ([`NetworkScience.ForMathlib.MeasureTheory.Integral.Dirichlet`](https://github.com/formal-network-science/lean4-netsci/blob/ac8322235ac11cc6cc045a5c32536273ccbc33b8/NetworkScience/ForMathlib/MeasureTheory/Integral/Dirichlet.lean)) |
+| The moments of the Dirichlet law | the marginal likelihood (Section V) | [`ProbabilityTheory.integral_prod_pow_dirichletMeasure`](https://github.com/formal-network-science/lean4-netsci/blob/78578cc6543a9511477437727cc330846bf55712/NetworkScience/ForMathlib/MeasureTheory/Integral/Dirichlet.lean#L438) ([`NetworkScience.ForMathlib.MeasureTheory.Integral.Dirichlet`](https://github.com/formal-network-science/lean4-netsci/blob/78578cc6543a9511477437727cc330846bf55712/NetworkScience/ForMathlib/MeasureTheory/Integral/Dirichlet.lean)) |
 | The gamma integral | the marginal likelihood (Section V) | Mathlib's `Real.integral_rpow_mul_exp_neg_mul_Ioi`, as [`ProbabilityTheory.integral_rpow_mul_exp_neg_mul_gammaMeasure`](../../Karrer2011/Basic/Probability/Gamma.lean#L18) ([`Karrer2011/Basic/Probability/Gamma.lean`](../../Karrer2011/Basic/Probability/Gamma.lean)) |
 | Fubini's theorem for products of functions of independent coordinates | the marginal likelihood | Mathlib's `MeasureTheory.integral_fintype_prod_eq_prod` |
 
@@ -79,7 +79,7 @@ The logarithm of Eq. (2) is `∑_rs (½ m_rs log ω_rs - ½ n_r n_s ω_rs) - log
 multigraph alone. The factor `½` is a factor, not one of the neglected constants. Eq. (17) (TeX
 425–430) and the values stated after Eq. (5) (TeX 258–260) and in Eq. (21) (TeX 471–476) are of the
 same form. The paper uses this doubled quantity throughout and never mixes it with `log P`, so
-nothing changes: the maximizers and the objectives of Eqs. (6) and (23) are the same. [`equation4`](../../Karrer2011/StandardSBM.lean#L240)
+nothing changes: the maximizers and the objectives of Eqs. (6) and (23) are the same. [`equation4`](../../Karrer2011/StandardSBM.lean#L242)
 and [`equation17`](../../Karrer2011/DegreeCorrected.lean#L341) state the identities for `2 * Real.log P`.
 
 ### E2. The degree distribution of the multigraph Erdős–Rényi model
@@ -89,7 +89,7 @@ Erdős–Rényi random graph" which "produces networks with Poisson degree distr
 paper's conventions a self-edge counts twice in the degree, and the degree of a vertex is a Poisson
 variable of mean `(n - 1)c` plus twice an independent Poisson variable of mean `c / 2`: its mean is
 `nc`, its variance `(n + 1)c`. The number of edges from a vertex to the other vertices is Poisson,
-which [`sectionII_erPoisson`](../../Karrer2011/StandardSBM.lean#L632) states. The claim holds for large `n`, which is how the paper uses it.
+which [`sectionII_erPoisson`](../../Karrer2011/StandardSBM.lean#L626) states. The claim holds for large `n`, which is how the paper uses it.
 
 ### E3. Eq. (18): the constrained maximum
 
@@ -119,7 +119,7 @@ their groups, so `L` is `0` both times and the change is `0`. The printed formul
 the printed formula exceeds the change of `L` whenever the moved vertex has edges to a group other
 than `r` and `s`.
 
-The error is a misprint: one reading is intended. [`equation25`](../../Karrer2011/VertexMove.lean#L313) states the corrected formula and
+The error is a misprint: one reading is intended. [`equation25`](../../Karrer2011/VertexMove.lean#L226) states the corrected formula and
 proves it from the objective of Eq. (23). An algorithm that implements the printed formula
 computes wrong changes of the objective.
 
@@ -137,9 +137,9 @@ Eqs. (11) and (13) are `0` when `m = 0`.
 
 | Result | Hypothesis that is not needed | Lean |
 | --- | --- | --- |
-| Eq. (10) ([`equation10`](../../Karrer2011/StandardSBM.lean#L580)) | the symmetry of `A` | dropped |
-| Eq. (11) ([`equation11`](../../Karrer2011/StandardSBM.lean#L674)) | the symmetry of `A`, `m > 0` | dropped |
-| Eq. (13) ([`equation13`](../../Karrer2011/StandardSBM.lean#L704)) | the symmetry of `A`, `m > 0` | dropped |
+| Eq. (10) ([`equation10`](../../Karrer2011/StandardSBM.lean#L574)) | the symmetry of `A` | dropped |
+| Eq. (11) ([`equation11`](../../Karrer2011/StandardSBM.lean#L668)) | the symmetry of `A`, `m > 0` | dropped |
+| Eq. (13) ([`equation13`](../../Karrer2011/StandardSBM.lean#L697)) | the symmetry of `A`, `m > 0` | dropped |
 | The most likely assignment ([`sectionIII_mostLikely`](../../Karrer2011/DegreeCorrected.lean#L656)) | every group of the maximizing assignment has a positive total degree | dropped in the library; in the Challenge it gives the conclusion that `θ̂` satisfies (15) |
 
 ## 6. How the formalization reads the paper
@@ -173,20 +173,20 @@ Eqs. (11) and (13) are `0` when `m = 0`.
   with respect to the group assignments now tells us the most likely set of assignments" (TeX
   267–268, and after Eq. (23)) is read as: an assignment of largest objective, with its
   maximum-likelihood parameters, maximizes the likelihood over all assignments and parameters
-  ([`sectionII_mostLikely`](../../Karrer2011/StandardSBM.lean#L345), [`sectionIII_mostLikely`](../../Karrer2011/DegreeCorrected.lean#L656)). Eqs. (6) and (23) state the maximized
+  ([`sectionII_mostLikely`](../../Karrer2011/StandardSBM.lean#L347), [`sectionIII_mostLikely`](../../Karrer2011/DegreeCorrected.lean#L656)). Eqs. (6) and (23) state the maximized
   log-likelihood as `L(G | g) / 2` plus a term of the multigraph alone. Eqs. (21) and (23) hold for
   every assignment; where a group has total degree `0`, outside the paper's domain, they follow from
   the same regrouping of the likelihood.
 - **The distributions of Section II.** `p_K(r, s) = m_rs / 2m` is the law of the groups at the two
-  ends of an edge chosen at random, with a random end ([`sectionII_edgeEndDist`](../../Karrer2011/StandardSBM.lean#L447)). "The expected value
+  ends of an edge chosen at random, with a random end ([`sectionII_edgeEndDist`](../../Karrer2011/StandardSBM.lean#L449)). "The expected value
   of the same probability in a network … with the edges placed completely at random" is read as the
   ratio of the expected `m_rs` to the expected `2m` in the model with a constant `ω`
-  ([`sectionII_p1Random`](../../Karrer2011/StandardSBM.lean#L490)). The constant null model of the modularity is `P_ij = 2m / n²`, the constant
+  ([`sectionII_p1Random`](../../Karrer2011/StandardSBM.lean#L492)). The constant null model of the modularity is `P_ij = 2m / n²`, the constant
   with the network's number of edges.
 - **Information theory.** The Kullback–Leibler divergence and the mutual information are the
-  paper's finite sums ([`klDivergence`](../../Karrer2011/StandardSBM.lean#L356), [`mutualInfo`](../../palomar/Karrer2011/Challenge.lean#L191)); "not symmetric" is a pair of distributions on
-  four points ([`sectionII_klNotSymm`](../../Karrer2011/StandardSBM.lean#L504)), "extra bits" the identity cross-entropy minus entropy in base 2
-  ([`sectionII_klBits`](../../Karrer2011/StandardSBM.lean#L535)), the `f`-divergences the forms `∑ q f(p/q)` ([`sectionIII_fDivergence`](../../Karrer2011/DegreeCorrected.lean#L729)).
+  paper's finite sums ([`klDivergence`](../../Karrer2011/StandardSBM.lean#L358), [`mutualInfo`](../../palomar/Karrer2011/Challenge.lean#L191)); "not symmetric" is a pair of distributions on
+  four points ([`sectionII_klNotSymm`](../../Karrer2011/StandardSBM.lean#L506)), "extra bits" the identity cross-entropy minus entropy in base 2
+  ([`sectionII_klBits`](../../Karrer2011/StandardSBM.lean#L537)), the `f`-divergences the forms `∑ q f(p/q)` ([`sectionIII_fDivergence`](../../Karrer2011/DegreeCorrected.lean#L729)).
 - **The heuristic.** A sweep chooses, among the vertices not yet moved and the groups other than
   their own, a move of largest objective, and returns the best state it passed through; ties are
   broken by [`Classical.choice`](https://leanprover-community.github.io/mathlib4_docs/Init/Prelude.html#Classical.choice), and every statement holds for every choice. "The algorithm ends" is
@@ -207,7 +207,7 @@ Eqs. (11) and (13) are `0` when `m = 0`.
   edges, each with independent ends drawn from the vertices of `r` and of `s` with probabilities
   `θ_i`; [`sectionIV_generation`](../../Karrer2011/Generation.lean#L215) proves it is [`sbmDC`](../../palomar/Karrer2011/Challenge.lean#L177).
 - **The conjugate priors.** The Dirichlet law of parameters `α_i` on the simplex of each group
-  ([`ProbabilityTheory.dirichletMeasure`](https://github.com/formal-network-science/lean4-netsci/blob/ac8322235ac11cc6cc045a5c32536273ccbc33b8/NetworkScience/ForMathlib/MeasureTheory/Integral/Dirichlet.lean#L393), built on a base vertex of the group), the gamma law of shape
+  ([`ProbabilityTheory.dirichletMeasure`](https://github.com/formal-network-science/lean4-netsci/blob/78578cc6543a9511477437727cc330846bf55712/NetworkScience/ForMathlib/MeasureTheory/Integral/Dirichlet.lean#L393), built on a base vertex of the group), the gamma law of shape
   `a_q` and rate `b_q` on each `ω_rs`, `r ≤ s` (Mathlib's `ProbabilityTheory.gammaMeasure`), all
   independent. "Can be computed explicitly" is the closed form of [`conclusions_conjugateMarginal`](../../Karrer2011/ConjugatePrior.lean#L65).
 
@@ -402,12 +402,16 @@ Poisson model to overlapping communities.
 ### The formalization
 
 - [`Karrer2011/Basic/`](../../Karrer2011/Basic) holds general mathematics that Mathlib lacks, each part stated for Mathlib,
-  which is its natural home: in `Probability/`, the mean of the Poisson law, sums of independent
-  Poisson variables (`map_sum_pi_poissonMeasure`, `map_sum_fiberwise_pi_poissonMeasure`), the
-  multinomial law of independent draws and Poisson splitting, products of measures
-  (`Measure.pi_map_curry`, `Measure.pi_map_restrict_fiber`, `Measure.pi_conv_pi`), and the support
-  and a moment of the gamma law; in `Algebra/BigOperators/`, sums and products over the pairs of
-  indices of `Fin n`; in `Analysis/SpecialFunctions/`, the logarithm below its tangent lines.
+  which is its natural home: in `Probability/`, products of Poisson laws
+  (`map_sum_fiberwise_pi_poissonMeasure`) and of measures (`Measure.pi_map_curry`,
+  `Measure.pi_map_restrict_fiber`, `Measure.pi_conv_pi`), and the support and a moment of the gamma
+  law; in `Analysis/SpecialFunctions/`, the logarithm below its tangent lines. The general
+  mathematics that other papers of the collection also use is in NetworkScience: the mean of the
+  Poisson law, sums of independent Poisson variables, Poisson splitting, sums and products over the
+  pairs of indices of `Fin n`, and the Dirichlet law.
+- The change of the block counts and of the total degrees when one vertex moves, on which
+  [`sectionIII_moveLocal`](../../Karrer2011/VertexMove.lean#L43) and Eq. (25) rest, is NetSciSbm's
+  ([`NetworkScience.Multigraph.Directed.blockEdges_update_add`](https://github.com/formal-network-science/lean4-netsci-sbm/blob/be7214ed6f0260fc6e52d0ed469b43dd8a02f63e/NetSciSbm/Blocks/Move.lean#L121), [`NetworkScience.sum_filter_update_add`](https://github.com/formal-network-science/lean4-netsci-sbm/blob/be7214ed6f0260fc6e52d0ed469b43dd8a02f63e/NetSciSbm/Blocks/Move.lean#L40)).
 - The multigraphs, degrees and block counts of the paper are its own definitions, which
   [`Karrer2011/Bridge.lean`](../../Karrer2011/Bridge.lean) identifies with those of the collection's root library,
-  [`NetworkScience.Multigraph`](https://github.com/formal-network-science/lean4-netsci/blob/ac8322235ac11cc6cc045a5c32536273ccbc33b8/NetworkScience/Multigraph/Basic.lean#L32).
+  [`NetworkScience.Multigraph`](https://github.com/formal-network-science/lean4-netsci/blob/78578cc6543a9511477437727cc330846bf55712/NetworkScience/Multigraph/Basic.lean#L32).

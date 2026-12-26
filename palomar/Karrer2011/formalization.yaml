@@ -221,3 +221,6 @@ acknowledgements: >-
   NetworkScience, the collection's root library (https://github.com/formal-network-science/lean4-netsci):
   the mean of the Poisson law and sums of independent Poisson variables, Poisson splitting, sums over
   the pairs of indices, the multigraphs of the collection, and the Dirichlet law and its moments.
+  NetSciSbm, the library of the family of the stochastic block model
+  (https://github.com/formal-network-science/lean4-netsci-sbm): the change of the block counts when
+  one vertex moves.

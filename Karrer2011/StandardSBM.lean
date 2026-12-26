@@ -2,6 +2,8 @@ module
 
 public import Karrer2011.Regroup
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
+public import NetSciSbm.ForMathlib.Algebra.OrderedPairs
+public import NetworkScience.Multigraph.Directed
 
 /-! # Section II: the standard stochastic blockmodel
 
@@ -555,16 +557,8 @@ theorem ssbm_modularity_eq (A : Fin n → Fin n → ℕ) (g : Fin n → Fin K)
     modularity A g P =
       ∑ r, (edgeEndDist A g r r -
         (∑ i, ∑ j, if g i = r ∧ g j = r then P i j else 0) / (2 * numEdges A)) := by
-  have hδ : ∀ i j (x : ℝ), (if g i = g j then x else 0) =
-      ∑ r, if g i = r ∧ g j = r then x else 0 := by
-    intro i j x
-    rw [Finset.sum_eq_single (g i) (fun r _ hr => by simp [Ne.symm hr]) (by simp)]
-    by_cases h : g i = g j
-    · simp [h]
-    · simp [h, Ne.symm h]
   unfold modularity edgeEndDist
-  simp_rw [hδ]
-  rw [Finset.sum_congr rfl fun i _ => Finset.sum_comm, Finset.sum_comm, Finset.mul_sum]
+  rw [← Fintype.sum_sum_sum_ite_and_eq g, Finset.mul_sum]
   refine Finset.sum_congr rfl fun r _ => ?_
   have hite : ∀ i j, (if g i = r ∧ g j = r then (A i j : ℝ) - P i j else 0) =
       (if g i = r ∧ g j = r then (A i j : ℝ) else 0) - if g i = r ∧ g j = r then P i j else 0 := by
@@ -685,19 +679,18 @@ theorem equation11 {A : Fin n → Fin n → ℕ} (g : Fin n → Fin K) (r s : Fi
   push_cast [groupDegree]
   ring
 
+/-- The block counts `m_rs` are those of the directed multigraph with the adjacency matrix `A`. -/
+theorem blockEdges_eq_blockEdges_directed (A : Fin n → Fin n → ℕ) (g : Fin n → Fin K)
+    (r s : Fin K) :
+    blockEdges A g r s = (⟨A⟩ : NetworkScience.Multigraph.Directed (Fin n)).blockEdges g r s :=
+  (NetworkScience.Multigraph.Directed.blockEdges_eq_sum_ite ⟨A⟩ g r s).symm
+
 /-- **Equation (12)** (`karrer2011:eq:defskappa`): `κ_r = ∑_s m_rs`, the number of edge ends
 (stubs) at the vertices of group `r`, which counts two stubs for each edge inside `r`. -/
 theorem equation12 (A : Fin n → Fin n → ℕ) (g : Fin n → Fin K) (r : Fin K) :
     groupDegree A g r = ∑ s, blockEdges A g r s := by
-  unfold groupDegree blockEdges degree
-  rw [Finset.sum_filter]
-  symm
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [Finset.sum_comm]
-  by_cases hi : g i = r
-  · simp [hi]
-  · simp [hi]
+  simp only [blockEdges_eq_blockEdges_directed]
+  exact (NetworkScience.Multigraph.Directed.blockOutDegree_eq_sum ⟨A⟩ g r).symm
 
 /-- **Equation (13)** (`karrer2011:eq:13`): with the null model `P_ij = k_i k_j / 2m`, the
 modularity is `∑_r [p_K(r, r) - p_degree(r, r)]`. -/

@@ -40,14 +40,14 @@ The theorems marked ★ are in the Challenge,
 | Paper | Lean | Statement |
 | --- | --- | --- |
 | Eqs. (1), (14) ★ | [`equation1`](Karrer2011/Model.lean#L174), [`equation14`](Karrer2011/Model.lean#L192) | the Poisson models [`sbmNDC`](palomar/Karrer2011/Challenge.lean#L170), [`sbmDC`](palomar/Karrer2011/Challenge.lean#L177) give the multigraph `A` the probabilities of Eqs. (1), (14) |
-| Eqs. (2), (16) ★ | [`equation2`](Karrer2011/StandardSBM.lean#L109), [`equation16`](Karrer2011/DegreeCorrected.lean#L328) | the likelihoods regrouped by blocks (Eq. (16) under `∑_{g_i = r} θ_i = 1`) |
-| Eq. (5) ★ | [`equation5`](Karrer2011/StandardSBM.lean#L273) | `ω̂_rs = m_rs / (n_r n_s)` maximizes the standard likelihood |
-| Eq. (6) ★ | [`equation6`](Karrer2011/StandardSBM.lean#L333), [`sectionII_mostLikely`](Karrer2011/StandardSBM.lean#L345) | the maximized log-likelihood is `L(G \| g) / 2` plus a term of `A` alone, so an assignment of largest `L` is the most likely |
+| Eqs. (2), (16) ★ | [`equation2`](Karrer2011/StandardSBM.lean#L111), [`equation16`](Karrer2011/DegreeCorrected.lean#L328) | the likelihoods regrouped by blocks (Eq. (16) under `∑_{g_i = r} θ_i = 1`) |
+| Eq. (5) ★ | [`equation5`](Karrer2011/StandardSBM.lean#L275) | `ω̂_rs = m_rs / (n_r n_s)` maximizes the standard likelihood |
+| Eq. (6) ★ | [`equation6`](Karrer2011/StandardSBM.lean#L335), [`sectionII_mostLikely`](Karrer2011/StandardSBM.lean#L347) | the maximized log-likelihood is `L(G \| g) / 2` plus a term of `A` alone, so an assignment of largest `L` is the most likely |
 | Eq. (18) ★ | [`equation18`](Karrer2011/DegreeCorrected.lean#L362) | `θ̂_i = k_i / κ_{g_i}`, `ω̂_rs = m_rs` maximize the degree-corrected likelihood under the constraint (15) |
 | Eqs. (19), (20) ★ | [`equation19`](Karrer2011/DegreeCorrected.lean#L434), [`equation20`](Karrer2011/DegreeCorrected.lean#L459) | at `θ̂`, `ω̂` the expected `m_rs` and degrees are those of `A` |
 | Eq. (23) ★ | [`equation23`](Karrer2011/DegreeCorrected.lean#L630), [`sectionIII_mostLikely`](Karrer2011/DegreeCorrected.lean#L656) | the same for the degree-corrected objective |
 | Eq. (24) ★ | [`sectionIII_mutualInfo`](Karrer2011/DegreeCorrected.lean#L749) | `L(G \| g) / 2m + log 2m` is the mutual information of the groups at the two ends of a random edge |
-| Eq. (25) ★ | [`equation25`](Karrer2011/VertexMove.lean#L313) | the change of `L` when one vertex moves (corrected) |
+| Eq. (25) ★ | [`equation25`](Karrer2011/VertexMove.lean#L226) | the change of `L` when one vertex moves (corrected) |
 | Section IV | [`sectionIV_generation`](Karrer2011/Generation.lean#L215) | the paper's procedure (Poisson numbers of edges per pair of groups, ends assigned with probability `θ_i`) generates the degree-corrected blockmodel |
 | Section V | [`conclusions_conjugateMarginal`](Karrer2011/ConjugatePrior.lean#L65) | the marginal likelihood with Dirichlet priors on `θ` and gamma priors on `ω`, in closed form |
 
@@ -90,7 +90,7 @@ lake env lake comparator --config=palomar/Karrer2011/comparator.json
 | Path | Contents |
 | --- | --- |
 | [`Karrer2011/`](Karrer2011) | the paper's library: `Defs` (the definitions of the Challenge), `Model`, `Regroup`, `StandardSBM`, `DegreeCorrected`, `VertexMove`, `Heuristic`, `Results`, `Generation`, `Introduction`, `Conclusions`, `ConjugatePrior`, and `Bridge` (the paper's networks as the multigraphs of `NetworkScience`) |
-| [`Karrer2011/Basic/`](Karrer2011/Basic) | general mathematics that only this paper uses: the gamma law, products of Poisson laws, the tangent lines of the logarithm; the Poisson laws, Poisson splitting, sums over the pairs `i ≤ j` and the Dirichlet law are in `NetworkScience.ForMathlib` |
+| [`Karrer2011/Basic/`](Karrer2011/Basic) | general mathematics that only this paper uses: the gamma law, products of Poisson laws, the tangent lines of the logarithm; the Poisson laws, Poisson splitting, sums over the pairs `i ≤ j` and the Dirichlet law are in `NetworkScience.ForMathlib`; the change of the block counts when one vertex moves is in `NetSciSbm`, the library of the family of the stochastic block model |
 | [`palomar/Karrer2011/`](palomar/Karrer2011) | the Palomar submission |
 | [`docs/Karrer2011/`](docs/Karrer2011) | the report, the credits, the routes, the numerical check of Fig. 1 |
 | [`scripts/`](scripts) | the audit of the axioms, the route check, the checks of the documents |
